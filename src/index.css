@@ -1,0 +1,79 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Public+Sans:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-neon: #7367F0;
+  --color-neon-dim: #5D53CC;
+  --color-neon-dark: #4A42A3;
+  --color-neon-glow: rgba(115, 103, 240, 0.25);
+  --color-neon-glow-strong: rgba(115, 103, 240, 0.35);
+  --color-cyan: #A8A4F8;
+  --color-bg-primary: #25293C;
+  --color-bg-secondary: #2B2F44;
+  --color-bg-card: #2F3349;
+  --color-bg-elevated: #363B52;
+  --color-border: #3E4359;
+  --color-border-glow: #3D3A6E;
+  --color-text-primary: #E1DEF5;
+  --color-text-secondary: #9C99B8;
+  --color-text-muted: #6B6885;
+  --color-error: #FF5555;
+  --color-error-bg: rgba(255, 50, 50, 0.1);
+  --color-error-border: #4A2A2A;
+  --color-neon-hover: #8D83F5;
+  --color-neon-glow-subtle: rgba(115, 103, 240, 0.06);
+  --color-neon-glow-text: rgba(115, 103, 240, 0.35);
+  --color-neon-glow-bg: rgba(115, 103, 240, 0.1);
+  --color-bg-primary-glass: rgba(37, 41, 60, 0.9);
+  --color-bg-primary-30: rgba(37, 41, 60, 0.3);
+  --font-mono: 'JetBrains Mono', monospace;
+  --font-display: 'Public Sans', system-ui, sans-serif;
+}
+
+/* Base */
+body {
+  font-family: var(--font-display);
+  background: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Glow button effect */
+@utility glow-neon {
+  box-shadow: 0 0 20px var(--color-neon-glow), 0 0 60px var(--color-neon-glow-subtle);
+}
+
+/* Grid background */
+@utility bg-grid {
+  background-image:
+    linear-gradient(var(--color-border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-border) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* Animations */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@utility animate-pulse-dot {
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+@utility animate-spin-fast {
+  animation: spin 0.7s linear infinite;
+}
+
+@utility animate-fade-in {
+  animation: fade-in 0.3s ease;
+}
